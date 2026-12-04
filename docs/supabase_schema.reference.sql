@@ -1,8 +1,4 @@
--- REFERENCE ONLY. Inferred from how the application code reads and writes Supabase.
--- Compare it with your live schema before using it. Everything here is "IF NOT EXISTS",
--- so running it on an existing database does not change tables you already have.
--- The RPC functions `append_turn` and `rotate_auth_session` are NOT included: their bodies are not
--- in this repository, so keep the versions already in your database.
+-- SUPERSEDED by docs/setup.sql (which also contains the two functions). Kept as a schema reference.
 
 create extension if not exists pgcrypto;
 

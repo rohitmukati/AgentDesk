@@ -108,18 +108,32 @@ Users can connect their own remote MCP servers (token or OAuth 2.1); research us
 
 ## Quick start
 
-Requires Python 3.12+, a Google AI key, a Tavily key and a Supabase project (users and chat history; schema in `docs/supabase_schema.reference.sql`).
+**You need:** Python 3.12+, a [Google AI Studio](https://aistudio.google.com/) key (Gemini), a [Tavily](https://tavily.com/) key,
+and a free [Supabase](https://supabase.com/) project (users and chat history). A Groq key is optional (fallback model).
+
+1. **Database:** in the Supabase dashboard open *SQL Editor*, paste the whole of [`docs/setup.sql`](docs/setup.sql) and run it.
+   It creates every table and the two functions the app calls (`append_turn`, `rotate_auth_session`); running it again is safe.
+2. **Install and configure:**
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
-make install
-cp .env.example .env      # fill in keys; JWT_SECRET_KEY and API_KEY_ENCRYPTION_KEY have generator commands inside
-make run                  # → http://127.0.0.1:8000/ui   (API docs at /docs)
+git clone https://github.com/adarshthakur79/agentdesk.git && cd agentdesk
+python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements-dev.txt                     # or: make install
+cp .env.example .env                                    # Windows: copy .env.example .env
 ```
 
-For a reproducible install of the versions the tests last passed on: `pip install -r requirements.txt -c constraints-tested.txt`.
+3. **Fill in `.env`:** `GOOGLE_API_KEY`, `TAVILY_API_KEY`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, plus two secrets you generate:
 
-Add `LANGSMITH_TRACING=true` and `LANGSMITH_API_KEY` to `.env` to enable tracing. 
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(48))"                              # JWT_SECRET_KEY
+python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"  # API_KEY_ENCRYPTION_KEY
+```
+
+4. **Run:** `make run` (or `python -m uvicorn app.main:app --reload`) and open http://127.0.0.1:8000/ui. API docs are at `/docs`.
+
+For a reproducible install of the versions the tests last passed on: `pip install -r requirements.txt -c constraints-tested.txt`.
+Add `LANGSMITH_TRACING=true` and `LANGSMITH_API_KEY` to `.env` to enable tracing.
+
 ### Run with Docker
 
 ```bash
