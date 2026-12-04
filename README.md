@@ -116,7 +116,7 @@ and a free [Supabase](https://supabase.com/) project (users and chat history). A
 2. **Install and configure:**
 
 ```bash
-git clone https://github.com/adarshthakur79/agentdesk.git && cd agentdesk
+git clone https://github.com/rohitmukati/AgentDesk.git && cd agentdesk
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt                     # or: make install
 cp .env.example .env                                    # Windows: copy .env.example .env
