@@ -1,0 +1,1 @@
+{"key": "fact-rag", "category": "factual", "inputs": {"query": "Explain retrieval-augmented generation (RAG) and its main limitations, with sources."}, "reference": {"expected_route": "research", "must_mention": ["retriev", "hallucinat|grounded|grounding"], "min_sources": 2}}

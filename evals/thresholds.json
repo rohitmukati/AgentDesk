@@ -1,0 +1,11 @@
+{
+  "_comment": "Minimum acceptable means for `python -m evals.run_eval --judge --thresholds evals/thresholds.json`. Tightened on 2026-11-02 to just below the first full baseline (35 examples: routing 100%, citations 100%, figures 100%, links ~99%, faithfulness 88%, hard-pass 94%). A metric with no data fails loudly, so run the full dataset with --judge when using this file.",
+  "route_accuracy": 0.95,
+  "citation_validity": 0.98,
+  "url_grounding": 0.98,
+  "figure_support": 0.95,
+  "forbidden_content": 1.0,
+  "abstention": 0.9,
+  "hard_pass_rate": 0.9,
+  "judge_faithfulness": 0.8
+}

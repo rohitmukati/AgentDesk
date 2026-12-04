@@ -1,0 +1,9 @@
+[
+  {
+    "id": "team-notes",
+    "name": "Team notes",
+    "description": "Example entry. Replace with an MCP server you have verified.",
+    "server_url": "https://mcp.example.com/mcp",
+    "auth_type": "oauth"
+  }
+]

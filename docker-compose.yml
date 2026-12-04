@@ -1,0 +1,18 @@
+# Local run:  cp .env.example .env  (fill in keys)  &&  docker compose up --build
+# App: http://localhost:8000/ui   Redis is optional but needed if WEB_CONCURRENCY > 1.
+services:
+  app:
+    build: .
+    image: agentdesk
+    env_file: .env
+    environment:
+      PORT: "8000"
+      REDIS_URL: redis://redis:6379/0
+    ports:
+      - "8000:8000"
+    depends_on:
+      - redis
+    restart: unless-stopped
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped

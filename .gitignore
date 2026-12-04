@@ -1,0 +1,25 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.DS_Store
+
+/data/*
+!/data/.gitkeep
+# Evaluation output: keep the human-readable summary, not every timestamped run
+evals/results/*.json
+.env.*
+!.env.example
+
+# Host access audit log (commands the agent ran on this machine)
+data/host_audit*.jsonl
+
+# Misc
+.idea/
+.vscode/
+*.log
+!data/.gitkeep

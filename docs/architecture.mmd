@@ -1,0 +1,36 @@
+flowchart TD
+    U([User message]) --> M
+
+    subgraph LOOP [Main agent · ONE loop · app/agents/chat_tools.py]
+        direction TB
+        M[Main agent<br/>model + tools, repeats until it can answer]
+        M -- decides --> WS[web_search]
+        M -- decides --> CT[Connector tools · MCP<br/>writes need approval]
+        M -- decides --> RR[research_report tool]
+        M -. Deep Research switch<br/>makes this call first .-> RR
+    end
+
+    subgraph RW [Research subagent · app/agents/research_tool.py]
+        direction TB
+        RR --> D{Engine}
+        D -- standard --> P[Planner → parallel search → gap analyst → follow-ups]
+        D -- deep --> DA[Deep Agent lead + parallel researchers<br/>evidence gathering]
+        P --> W[Writer<br/>cites Source N]
+        DA --> W
+        W --> V[Claim verifier<br/>figures vs source text]
+        V --> RV{Reviewer}
+        RV -- rewrite / more evidence --> W
+    end
+
+    RV --> OG[Output guard + URL grounding<br/>+ incomplete-research notice]
+    OG -- report delivered as-is --> A([Answer + sources])
+    WS --> M
+    CT --> M
+    M -- plain answer --> A
+
+    style LOOP fill:#f3f7ff,stroke:#4a6fd0
+    style RW fill:#fafafa,stroke:#999,stroke-dasharray: 4 3
+    classDef llm fill:#e8f0fe,stroke:#4a6fd0
+    classDef det fill:#e6f4ea,stroke:#2e7d32
+    class M,P,DA,W,RV llm
+    class V,OG,WS,CT det
